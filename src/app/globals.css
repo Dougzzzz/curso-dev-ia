@@ -2,12 +2,12 @@
 
 @theme inline {
   --font-sans: "Arial Narrow", Arial, Helvetica, sans-serif;
-  --font-mono: "Courier New", Courier, monospace;
 }
 
 :root {
   --background: #faf7f2;
   --foreground: #333333;
+  color-scheme: light;
 }
 
 body {
