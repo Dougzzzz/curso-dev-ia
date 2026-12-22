@@ -11,6 +11,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - **Next.js 16.2.12** (App Router, Turbopack as default bundler)
 - **React 19.2.4** / **TypeScript 5**
 - **Tailwind CSS v4** (PostCSS plugin `@tailwindcss/postcss`)
+- **react-confetti 6.4.0** (client-side confetti animation on page load)
 - **ESLint 9** flat config (`eslint-config-next` 16.2.12)
 
 ## Directory layout
@@ -18,11 +19,13 @@ This version has breaking changes — APIs, conventions, and file structure may 
 ```
 curso-dev-ia/
 ├── src/
-│   └── app/
-│       ├── favicon.ico      # Site favicon
-│       ├── globals.css      # Tailwind import, theme fonts, base colors
-│       ├── layout.tsx       # Root layout (html/body, typed Metadata)
-│       └── page.tsx         # Home route "/": greeting + ASCII dachshund
+│   ├── app/
+│   │   ├── favicon.ico      # Site favicon
+│   │   ├── globals.css      # Tailwind import, theme fonts, base colors
+│   │   ├── layout.tsx       # Root layout (html/body, typed Metadata)
+│   │   └── page.tsx         # Home route "/": "Em Construção" + live TabNews count
+│   └── components/
+│       └── ConfettiBurst.tsx # Client component: confetti on load (react-confetti)
 ├── public/                  # Static assets served at the root
 │   ├── file.svg
 │   ├── globe.svg
@@ -49,7 +52,9 @@ Generated/ignored directories: `node_modules/`, `.next/`.
 - Routes live under `src/app/` using the App Router (`page.tsx`, `layout.tsx`); import path alias `@/*` maps to `./src/*`.
 - Components are Server Components by default; add `"use client"` only when interactivity or browser APIs are required.
 - Page metadata is exported as `export const metadata: Metadata` in `layout.tsx` (or per-page `page.tsx`).
-- Styling uses Tailwind CSS v4 utility classes; `@theme inline` in `src/app/globals.css` maps `--font-sans` to `"Arial Narrow"` and `--font-mono` to `"Courier New"` (used for the ASCII art to preserve alignment).
+- Styling uses Tailwind CSS v4 utility classes; `@theme inline` in `src/app/globals.css` maps `--font-sans` to `"Arial Narrow"` and `--font-mono` to `"Courier New"`.
+- `src/app/page.tsx` is a dynamic Server Component (`export const dynamic = "force-dynamic"`); it fetches `https://www.tabnews.com.br/api/v1/contents?per_page=1` with `cache: "no-store"` on every request and reads `x-pagination-total-rows` for the published contents count.
+- Client-side animation lives in `src/components/ConfettiBurst.tsx` (`"use client"`) and is imported by the Server Component page; it respects `prefers-reduced-motion`.
 
 ## Commands
 
