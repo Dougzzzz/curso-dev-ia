@@ -3,43 +3,58 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 type ConfettiComponent = typeof import("react-confetti").default;
+type ViewportSize = { width: number; height: number };
+
+const SERVER_SIZE: ViewportSize = { width: 0, height: 0 };
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+let cachedSize: ViewportSize = SERVER_SIZE;
 
 function subscribeToResize(onStoreChange: () => void) {
   window.addEventListener("resize", onStoreChange);
   return () => window.removeEventListener("resize", onStoreChange);
 }
 
-function getWindowWidth() {
-  return window.innerWidth;
+function getViewportSize(): ViewportSize {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  if (cachedSize.width !== width || cachedSize.height !== height) {
+    cachedSize = { width, height };
+  }
+  return cachedSize;
 }
 
-function getWindowHeight() {
-  return window.innerHeight;
+function subscribeToReducedMotion(onStoreChange: () => void) {
+  const query = window.matchMedia(REDUCED_MOTION_QUERY);
+  query.addEventListener("change", onStoreChange);
+  return () => query.removeEventListener("change", onStoreChange);
 }
 
-function getServerSize() {
-  return 0;
+function getReducedMotion() {
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getServerReducedMotion() {
+  return false;
 }
 
 export function ConfettiBurst() {
-  const width = useSyncExternalStore(
+  const { width, height } = useSyncExternalStore(
     subscribeToResize,
-    getWindowWidth,
-    getServerSize,
+    getViewportSize,
+    () => SERVER_SIZE,
   );
-  const height = useSyncExternalStore(
-    subscribeToResize,
-    getWindowHeight,
-    getServerSize,
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotion,
+    getServerReducedMotion,
   );
   const [ConfettiCanvas, setConfettiCanvas] =
     useState<ConfettiComponent | null>(null);
   const [finished, setFinished] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
+    if (prefersReducedMotion) return;
 
     let cancelled = false;
 
@@ -50,27 +65,30 @@ export function ConfettiBurst() {
     };
 
     const idleHandle =
-      "requestIdleCallback" in window
-        ? window.requestIdleCallback(() => void load())
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback(() => void load(), { timeout: 2000 })
         : null;
-    const timerHandle = idleHandle === null ? window.setTimeout(() => void load(), 0) : null;
-    const fallbackTimer = window.setTimeout(() => setFinished(true), 10000);
+    const timerHandle =
+      idleHandle === null ? window.setTimeout(() => void load(), 1) : null;
+    const fallbackTimer = window.setTimeout(() => {
+      cancelled = true;
+      setFinished(true);
+    }, 10000);
 
     return () => {
       cancelled = true;
-      if (idleHandle !== null) window.cancelIdleCallback(idleHandle);
+      if (
+        idleHandle !== null &&
+        typeof window.cancelIdleCallback === "function"
+      ) {
+        window.cancelIdleCallback(idleHandle);
+      }
       if (timerHandle !== null) window.clearTimeout(timerHandle);
       window.clearTimeout(fallbackTimer);
     };
-  }, []);
+  }, [prefersReducedMotion]);
 
-  if (
-    finished ||
-    !ConfettiCanvas ||
-    width === 0 ||
-    height === 0 ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
+  if (finished || prefersReducedMotion || !ConfettiCanvas || width === 0) {
     return null;
   }
 

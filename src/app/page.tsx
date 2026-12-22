@@ -9,7 +9,8 @@ const TABNEWS_API =
   "https://www.tabnews.com.br/api/v1/contents?strategy=new&per_page=1";
 const TABNEWS_URL = "https://www.tabnews.com.br/";
 
-const countStyles = "min-h-5 text-sm tabular-nums text-neutral-700";
+// Reserve space for the fallback/error copy so narrow viewports don't shift layout.
+const countStyles = "min-h-10 sm:min-h-5 text-sm tabular-nums text-neutral-700";
 
 async function PublishedContentsCount() {
   let count: number | null = null;
