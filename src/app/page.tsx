@@ -2,7 +2,10 @@ import { ConfettiBurst } from "@/components/ConfettiBurst";
 
 export const dynamic = "force-dynamic";
 
-const TABNEWS_API = "https://www.tabnews.com.br/api/v1/contents?per_page=1";
+// "new" (or "old") covers all published root contents; the default "relevant"
+// strategy only returns the featured subset (~353 items), not the full total.
+const TABNEWS_API =
+  "https://www.tabnews.com.br/api/v1/contents?strategy=new&per_page=1";
 const TABNEWS_URL = "https://www.tabnews.com.br/";
 
 async function getPublishedContentsCount(): Promise<number | null> {
