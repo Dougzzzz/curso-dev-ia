@@ -3,3 +3,57 @@
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
+
+# Project Structure
+
+## Stack
+
+- **Next.js 16.2.12** (App Router, Turbopack as default bundler)
+- **React 19.2.4** / **TypeScript 5**
+- **Tailwind CSS v4** (PostCSS plugin `@tailwindcss/postcss`)
+- **ESLint 9** flat config (`eslint-config-next` 16.2.12)
+
+## Directory layout
+
+```
+curso-dev-ia/
+├── src/
+│   └── app/
+│       ├── favicon.ico      # Site favicon
+│       ├── globals.css      # Tailwind import, theme fonts, base colors
+│       ├── layout.tsx       # Root layout (html/body, typed Metadata)
+│       └── page.tsx         # Home route "/": greeting + ASCII dachshund
+├── public/                  # Static assets served at the root
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── next.svg
+│   ├── vercel.svg
+│   └── window.svg
+├── .gitignore
+├── AGENTS.md                # Agent rules and project structure
+├── CLAUDE.md                # Same agent rules (Claude Code)
+├── eslint.config.mjs        # ESLint flat config (nextVitals + nextTs)
+├── next.config.ts           # Next.js TypeScript config
+├── next-env.d.ts            # Auto-generated Next.js types (gitignored)
+├── package.json             # Dependencies and scripts
+├── package-lock.json
+├── postcss.config.mjs       # Tailwind CSS v4 PostCSS plugin
+├── README.md
+└── tsconfig.json            # Strict TS, "@/*" alias -> "./src/*"
+```
+
+Generated/ignored directories: `node_modules/`, `.next/`.
+
+## Conventions
+
+- Routes live under `src/app/` using the App Router (`page.tsx`, `layout.tsx`); import path alias `@/*` maps to `./src/*`.
+- Components are Server Components by default; add `"use client"` only when interactivity or browser APIs are required.
+- Page metadata is exported as `export const metadata: Metadata` in `layout.tsx` (or per-page `page.tsx`).
+- Styling uses Tailwind CSS v4 utility classes; `@theme inline` in `src/app/globals.css` maps `--font-sans` to `"Arial Narrow"` and `--font-mono` to `"Courier New"` (used for the ASCII art to preserve alignment).
+
+## Commands
+
+- `npm run dev` — start the development server (Turbopack)
+- `npm run build` — production build
+- `npm run start` — serve the production build
+- `npm run lint` — run ESLint
