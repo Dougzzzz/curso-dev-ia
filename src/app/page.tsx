@@ -17,10 +17,9 @@ async function PublishedContentsCount() {
 
   try {
     const response = await fetch(TABNEWS_API, {
-      cache: "no-store",
+      next: { revalidate: 60 },
       headers: {
         Accept: "application/json",
-        "Cache-Control": "no-cache",
       },
     });
 

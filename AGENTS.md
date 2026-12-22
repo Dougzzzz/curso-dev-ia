@@ -53,7 +53,7 @@ Generated/ignored directories: `node_modules/`, `.next/`.
 - Components are Server Components by default; add `"use client"` only when interactivity or browser APIs are required.
 - Page metadata is exported as `export const metadata: Metadata` in `layout.tsx` (or per-page `page.tsx`).
 - Styling uses Tailwind CSS v4 utility classes; `@theme inline` in `src/app/globals.css` maps `--font-sans` to `"Arial Narrow"`.
-- `src/app/page.tsx` is a dynamic Server Component (`export const dynamic = "force-dynamic"`). Static content renders immediately, while `<Suspense>` streams `PublishedContentsCount` from `https://www.tabnews.com.br/api/v1/contents?strategy=new&per_page=1` with `cache: "no-store"` on every request (`x-pagination-total-rows`). `strategy=new` is required because the default `strategy=relevant` only covers the featured subset, not all published contents.
+- `src/app/page.tsx` is a dynamic Server Component (`export const dynamic = "force-dynamic"`). Static content renders immediately, while `<Suspense>` streams `PublishedContentsCount` from `https://www.tabnews.com.br/api/v1/contents?strategy=new&per_page=1` with `next: { revalidate: 60 }` (Next.js data cache shared across requests, refreshed at most every 60 s) reading `x-pagination-total-rows`. `strategy=new` is required because the default `strategy=relevant` only covers the featured subset, not all published contents.
 - Client-side animation lives in `src/components/ConfettiBurst.tsx` (`"use client"`), dynamically imports `react-confetti` during browser idle time so it stays off the critical path, and respects `prefers-reduced-motion`.
 
 ## Commands
