@@ -1,0 +1,6 @@
+# Build artifacts and generated files
+.next/
+out/
+build/
+coverage/
+package-lock.json

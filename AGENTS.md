@@ -1,4 +1,5 @@
 <!-- BEGIN:nextjs-agent-rules -->
+
 # This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
@@ -12,7 +13,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - **React 19.2.4** / **TypeScript 5**
 - **Tailwind CSS v4** (PostCSS plugin `@tailwindcss/postcss`)
 - **react-confetti 6.4.0** (client-side confetti animation on page load)
-- **ESLint 9** flat config (`eslint-config-next` 16.2.12)
+- **ESLint 10** flat config (`@eslint/js`, `typescript-eslint`, `eslint-plugin-react-hooks`, `@next/eslint-plugin-next` 16.2.12)
+- **Prettier 3.10.3** (`.prettierrc`, `.prettierignore`, `eslint-config-prettier/flat` last in ESLint config)
 
 ## Directory layout
 
@@ -33,9 +35,11 @@ curso-dev-ia/
 │   ├── vercel.svg
 │   └── window.svg
 ├── .gitignore
+├── .prettierignore          # Files excluded from Prettier
+├── .prettierrc              # Prettier config (defaults)
 ├── AGENTS.md                # Agent rules and project structure
 ├── CLAUDE.md                # Same agent rules (Claude Code)
-├── eslint.config.mjs        # ESLint flat config (nextVitals + nextTs)
+├── eslint.config.mjs        # ESLint flat config (js, typescript-eslint, react-hooks, @next/next)
 ├── next.config.ts           # Next.js TypeScript config
 ├── next-env.d.ts            # Auto-generated Next.js types (gitignored)
 ├── package.json             # Dependencies and scripts
@@ -61,4 +65,6 @@ Generated/ignored directories: `node_modules/`, `.next/`.
 - `npm run dev` — start the development server (Turbopack)
 - `npm run build` — production build
 - `npm run start` — serve the production build
-- `npm run lint` — run ESLint
+- `npm run lint` — run ESLint (`eslint .`, flat config)
+- `npm run format` — format all files with Prettier (`prettier --write .`)
+- `npm run format:check` — verify formatting (`prettier --check .`)

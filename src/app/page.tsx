@@ -69,8 +69,8 @@ export default function Home() {
 
         <p className="text-lg leading-relaxed">
           Estamos nesse momento reconstruindo o TabNews, um ambiente na internet
-          pra quem trabalha com tecnologia e precisa consumir conteúdos com valor
-          concreto.
+          pra quem trabalha com tecnologia e precisa consumir conteúdos com
+          valor concreto.
         </p>
 
         <Suspense fallback={<p className={countStyles} aria-hidden="true" />}>
