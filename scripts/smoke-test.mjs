@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const nextBin = path.join(root, "node_modules", "next", "dist", "bin", "next");
-const HOME_TITLE = "Em Construção";
+const HOME_TITLE = "Titulo Inexistente";
 const NOT_FOUND_PATH = "/rota-que-nao-existe-smoke-test";
 
 function run(command, args) {
