@@ -16,8 +16,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lint-and-format:
-    name: ESLint e Prettier
+  prettier:
+    name: Prettier
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HUSKY: "0"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Verificar Prettier
+        run: npm run format:check
+
+  eslint:
+    name: ESLint
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -38,8 +60,24 @@ jobs:
       - name: Verificar ESLint
         run: npm run lint
 
-      - name: Verificar Prettier
-        run: npm run format:check
+  smoke-test:
+    name: Testes automatizados
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HUSKY: "0"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
 
       - name: Executar smoke test (build e rotas)
         run: npm test
