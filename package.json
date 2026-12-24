@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "dependencies": {
     "next": "16.2.12",
@@ -27,9 +28,18 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
     "prettier": "3.10.3",
     "tailwindcss": "^4",
     "typescript": "^5",
     "typescript-eslint": "^8.77.0"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}": [
+      "eslint",
+      "prettier --check"
+    ],
+    "!(*.{js,mjs,cjs,jsx,ts,mts,cts,tsx})": "prettier --check --ignore-unknown"
   }
 }
