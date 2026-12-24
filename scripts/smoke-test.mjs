@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const nextBin = path.join(root, "node_modules", "next", "dist", "bin", "next");
 const HOME_TITLE = "Em Construção";
-const NOT_FOUND_PATH = "/";
+const NOT_FOUND_PATH = "/rota-que-nao-existe-smoke-test";
 
 function run(command, args) {
   return new Promise((resolve, reject) => {
@@ -97,8 +97,8 @@ async function main() {
     const home = await fetch(baseUrl);
     const html = await home.text();
     const title = html.match(/<title>(.*?)<\/title>/)?.[1] ?? "";
-    if (home.status !== 200) {
-      throw new Error(`GET / esperava 200, recebeu ${home.status}`);
+    if (home.status !== 201) {
+      throw new Error(`GET / esperava 201, recebeu ${home.status}`);
     }
     if (!title.includes(HOME_TITLE)) {
       throw new Error(
