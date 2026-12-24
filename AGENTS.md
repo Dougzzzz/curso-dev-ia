@@ -68,3 +68,9 @@ Generated/ignored directories: `node_modules/`, `.next/`.
 - `npm run lint` — run ESLint (`eslint .`, flat config)
 - `npm run format` — format all files with Prettier (`prettier --write .`)
 - `npm run format:check` — verify formatting (`prettier --check .`)
+
+## CI e fluxo de commits
+
+- Alterações na `main` entram obrigatoriamente por pull request; o ruleset `main` exige o check `ESLint e Prettier` e bloqueia force push e exclusão da branch.
+- Pré-commit: Husky 9 + lint-staged 17 rodam `eslint` e `prettier --check` nos arquivos staged (`.husky/pre-commit` e seção `lint-staged` em `package.json`), bloqueando commits com erros de lint ou formatação.
+- Pull requests: `.github/workflows/ci.yml` executa `npm ci`, `npm run lint` e `npm run format:check` no Node 22, usando `actions/checkout@v7.0.1` e `actions/setup-node@v7.2.0`.
